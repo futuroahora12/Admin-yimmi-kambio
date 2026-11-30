@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100a1e">
+  <title>Yimmi Kambio · Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    :root{color-scheme:dark;--bg:#0c0915;--panel:#171126;--panel2:#211936;--line:rgba(196,181,253,.15);--muted:#a99fba;--text:#f8f5ff;--purple:#a78bfa;--purple2:#7c3aed;--green:#34d399;--red:#fb7185;--gold:#fbbf24}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 10% 0%,rgba(124,58,237,.22),transparent 34%),radial-gradient(ellipse at 100% 15%,rgba(79,70,229,.15),transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+    body.light{color-scheme:light;--bg:#f2eff8;--panel:#fff;--panel2:#f6f1ff;--line:rgba(109,40,217,.14);--muted:#716781;--text:#20172f;background:radial-gradient(ellipse at 10% 0%,rgba(167,139,250,.19),transparent 34%),radial-gradient(ellipse at 100% 15%,rgba(96,165,250,.13),transparent 32%),var(--bg)}
+    button,input{font:inherit}
+    .wrap{width:min(100% - 24px,760px);margin:0 auto;padding:20px 0 38px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand-mark{width:46px;height:46px;flex:none;border-radius:15px;padding:5px;background:#fff;border:1px solid rgba(167,139,250,.35);box-shadow:0 8px 26px rgba(124,58,237,.25);display:grid;place-items:center}
+    .brand-mark img{width:100%;height:100%;object-fit:contain}
+    .brand h1{font-size:15px;letter-spacing:.045em;margin:0;font-weight:900}
+    .brand p{font-size:10px;color:var(--muted);margin:4px 0 0}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;margin-bottom:16px}
+    .card{background:linear-gradient(150deg,color-mix(in srgb,var(--panel) 96%,white 4%),var(--panel));border:1px solid var(--line);border-radius:22px;padding:17px;box-shadow:0 18px 55px rgba(0,0,0,.17)}
+    body.light .card{box-shadow:0 14px 36px rgba(76,29,149,.09)}
+    .eyebrow{font-size:9px;font-weight:900;letter-spacing:.16em;color:var(--purple);text-transform:uppercase}
+    .title{font-size:22px;line-height:1.05;letter-spacing:-.045em;font-weight:900;margin:6px 0 0}
+    .muted{color:var(--muted)}
+    .status{display:inline-flex;align-items:center;gap:7px;border:1px solid #fbbf2440;background:#78350f33;color:#fde68a;border-radius:999px;padding:7px 10px;font-size:9px;font-weight:900;letter-spacing:.05em;white-space:nowrap}
+    body.light .status{color:#92400e}
+    .status.live{border-color:#34d39955;background:#064e3b38;color:#a7f3d0}
+    body.light .status.live{color:#047857;background:#d1fae5}
+    .status.error{border-color:#fb718555;background:#88133733;color:#fecdd3}
+    body.light .status.error{color:#be123c;background:#ffe4e6}
+    .dot{width:7px;height:7px;border-radius:50%;background:#fbbf24}
+    .status.live .dot{background:#34d399;box-shadow:0 0 10px #34d399}
+    .status.error .dot{background:#fb7185}
+    .icon-btn{width:36px;height:36px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--purple);cursor:pointer}
+    .toolbar{display:flex;align-items:center;gap:8px}
+    .section-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+    .section-icon{width:36px;height:36px;border-radius:12px;background:#8b5cf626;border:1px solid #a78bfa30;color:#c4b5fd;display:grid;place-items:center;flex:none}
+    .section-head h2{font-size:13px;margin:0;font-weight:900}
+    .section-head p{font-size:10px;color:var(--muted);margin:4px 0 0;line-height:1.4}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+    .stat{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px;min-width:0}
+    .stat .label{font-size:9px;font-weight:900;letter-spacing:.055em;color:var(--muted)}
+    .stat .value{font-size:clamp(15px,4vw,22px);font-weight:900;letter-spacing:-.045em;margin-top:7px;overflow-wrap:anywhere}
+    .stat .foot{font-size:9px;color:var(--muted);margin-top:4px}
+    .stat.usd .label{color:#60a5fa}.stat.eur .label{color:#a78bfa}.stat.usdt .label{color:#fbbf24}
+    .p2p-line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:10px 12px;border:1px solid var(--line);background:var(--panel2);border-radius:14px;font-size:10px}
+    .p2p-line strong{font-size:10px;text-align:right;overflow-wrap:anywhere}
+    .sync-meta{font-size:9px;color:var(--muted);margin-top:10px;line-height:1.5}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .rate-field{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--panel2);min-width:0;transition:border-color .18s,box-shadow .18s}
+    .rate-field.selected{border-color:#a78bfa88;box-shadow:0 0 0 2px #8b5cf622}
+    .rate-top{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:10px}
+    .rate-title{font-size:11px;font-weight:900}
+    .tag{font-size:8px;font-weight:900;letter-spacing:.05em;color:#d8c8ff;background:#8b5cf622;padding:5px 7px;border-radius:999px;white-space:nowrap}
+    body.light .tag{color:#6d28d9}
+    .rate-wrap{position:relative}
+    .rate-input{width:100%;min-height:45px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 65%,var(--panel));border-radius:12px;color:var(--text);padding:11px 46px 11px 11px;font-family:ui-monospace,monospace;font-size:16px;font-weight:900;outline:none}
+    .rate-input:focus{border-color:#a78bfa;box-shadow:0 0 0 3px #8b5cf633}
+    .unit{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:10px;font-weight:900;color:var(--muted)}
+    .checkline{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:9px;font-weight:800;color:var(--muted);cursor:pointer}
+    .checkline input{accent-color:#a78bfa;width:15px;height:15px}
+    .field-label{display:block;font-size:9px;font-weight:900;letter-spacing:.06em;color:var(--muted);margin:0 0 7px}
+    .date-input{width:100%;min-height:44px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 12px;font-family:ui-monospace,monospace;font-size:12px;font-weight:800;outline:none}
+    .date-input:focus{border-color:#a78bfa;box-shadow:0 0 0 3px #8b5cf633}
+    .btn{border:0;border-radius:13px;padding:12px 15px;font-size:10px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .16s,filter .16s,opacity .16s}
+    .btn:active{transform:scale(.985)}
+    .btn:disabled{opacity:.55;cursor:wait}
+    .primary{color:#fff;background:linear-gradient(110deg,#6d28d9,#9333ea 55%,#c026d3);box-shadow:0 9px 24px rgba(124,58,237,.3)}
+    .secondary{color:var(--text);background:var(--panel2);border:1px solid var(--line)}
+    .actions{display:flex;gap:9px;margin-top:14px}
+    .actions .btn:first-child{flex:1}
+    .help{font-size:9px;line-height:1.55;color:var(--muted);margin-top:10px}
+    .history-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}
+    table{width:100%;border-collapse:collapse;min-width:390px}
+    th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);font-size:9px}
+    th{font-size:8px;letter-spacing:.08em;color:var(--muted);background:var(--panel2)}
+    tr:last-child td{border-bottom:0}
+    .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;max-width:calc(100% - 24px);padding:12px 15px;border-radius:13px;background:#211936;color:#fff;border:1px solid #a78bfa66;box-shadow:0 12px 40px #0008;font-size:10px;font-weight:800;display:none}
+    .toast.show{display:block}.toast.ok{border-color:#34d39988;color:#a7f3d0}.toast.bad{border-color:#fb718588;color:#fecdd3}
+    .footer{text-align:center;color:var(--muted);font-size:9px;margin-top:16px}
+    @media(max-width:520px){.wrap{width:min(100% - 18px,760px);padding-top:11px}.card{padding:14px;border-radius:19px}.topbar{padding:11px 12px}.stats{gap:7px}.stat{padding:9px}.stat .label{font-size:8px}.stat .value{font-size:clamp(13px,4vw,18px)}.form-grid{gap:8px}.rate-field{padding:10px}.rate-title{font-size:10px}.rate-input{font-size:15px}.title{font-size:20px}}
+    @media(max-width:360px){.stats{grid-template-columns:1fr}.stat{display:flex;align-items:center;justify-content:space-between}.stat .value{margin:0}.form-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="card topbar">
+      <div class="brand">
+        <div class="brand-mark"><img src="https://i.postimg.cc/t4fJptrQ/BCV-20261120-041842-0000.png" alt="Yimmi Kambio"></div>
+        <div style="min-width:0">
+          <h1>YIMMI KAMBIO <span style="color:#a78bfa">ADMIN</span></h1>
+          <p>Centro de control · yimmi-kambio-v2</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <span id="dbStatusBadge" class="status"><span class="dot"></span><span id="statusText">SYNC</span></span>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Cambiar tema"><i id="themeIcon" class="fa-solid fa-sun"></i></button>
+      </div>
+    </header>
+
+    <section class="card" style="margin-bottom:13px">
+      <div class="flex-head" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px">
+        <div><div class="eyebrow">Estado en vivo</div><h2 class="title">Tasas vigentes</h2></div>
+        <div id="adminLastSync" class="muted" style="font-size:9px;font-family:ui-monospace,monospace">Esperando Firebase</div>
+      </div>
+      <div class="stats">
+        <div class="stat usd"><div class="label">DÓLAR BCV</div><div id="liveTasaBcv" class="value">—</div><div class="foot">USD / VES</div></div>
+        <div class="stat eur"><div class="label">EURO BCV</div><div id="liveTasaEur" class="value">—</div><div class="foot">EUR / VES</div></div>
+        <div class="stat usdt"><div class="label">USDT BINANCE</div><div id="liveTasaUsdt" class="value">—</div><div class="foot">USDT / VES</div></div>
+      </div>
+      <div class="p2p-line"><span class="muted">Binance P2P · Compra / venta</span><strong id="p2pDetalleTexto">Esperando datos…</strong></div>
+      <div class="sync-meta"><span>Fecha vigente: </span><strong id="liveFechaVigente">—</strong><br><span>Última actualización: </span><strong id="liveUpdated">—</strong></div>
+    </section>
+
+    <section class="card" style="margin-bottom:13px">
+      <div class="section-head">
+        <div class="section-icon"><i class="fa-solid fa-sliders"></i></div>
+        <div><h2>Control manual de tasas</h2><p>Marca únicamente las tasas que deseas cambiar.</p></div>
+      </div>
+      <form id="ratesForm">
+        <div class="form-grid">
+          <div class="rate-field" data-rate-card="usd">
+            <div class="rate-top"><span class="rate-title"><i class="fa-solid fa-dollar-sign" style="color:#60a5fa"></i> Dólar BCV</span><span class="tag">USD</span></div>
+            <div class="rate-wrap"><input id="inputTasaBcv" class="rate-input" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off"><span class="unit">Bs.</span></div>
+            <label class="checkline"><input id="updateTasaBcv" type="checkbox"> Actualizar dólar BCV</label>
+          </div>
+          <div class="rate-field" data-rate-card="eur">
+            <div class="rate-top"><span class="rate-title"><i class="fa-solid fa-euro-sign" style="color:#a78bfa"></i> Euro BCV</span><span class="tag">EUR</span></div>
+            <div class="rate-wrap"><input id="inputTasaEur" class="rate-input" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off"><span class="unit">Bs.</span></div>
+            <label class="checkline"><input id="updateTasaEur" type="checkbox"> Actualizar euro BCV</label>
+          </div>
+          <div class="rate-field" data-rate-card="usdt">
+            <div class="rate-top"><span class="rate-title"><i class="fa-brands fa-bitcoin" style="color:#fbbf24"></i> USDT Binance</span><span class="tag">USDT</span></div>
+            <div class="rate-wrap"><input id="inputTasaUsdt" class="rate-input" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off"><span class="unit">Bs.</span></div>
+            <label class="checkline"><input id="updateTasaUsdt" type="checkbox"> Actualizar tasa USDT</label>
+          </div>
+          <div class="rate-field" data-rate-card="buy">
+            <div class="rate-top"><span class="rate-title"><i class="fa-solid fa-arrow-down" style="color:#34d399"></i> USDT compra</span><span class="tag">COMPRA</span></div>
+            <div class="rate-wrap"><input id="inputUsdtCompra" class="rate-input" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off"><span class="unit">Bs.</span></div>
+            <label class="checkline"><input id="updateUsdtCompra" type="checkbox"> Actualizar compra</label>
+          </div>
+          <div class="rate-field" data-rate-card="sell">
+            <div class="rate-top"><span class="rate-title"><i class="fa-solid fa-arrow-up" style="color:#fb7185"></i> USDT venta</span><span class="tag">VENTA</span></div>
+            <div class="rate-wrap"><input id="inputUsdtVenta" class="rate-input" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off"><span class="unit">Bs.</span></div>
+            <label class="checkline"><input id="updateUsdtVenta" type="checkbox"> Actualizar venta</label>
+          </div>
+        </div>
+
+        <div style="margin-top:15px">
+          <label class="field-label" for="inputFechaHistorial">FECHA DE VIGENCIA / HISTORIAL</label>
+          <input id="inputFechaHistorial" class="date-input" type="date" required>
+          <label class="checkline"><input type="checkbox" id="chkGuardarHistorial" checked> Registrar dólar, euro y USDT en historialTasas</label>
+        </div>
+        <div class="actions">
+          <button type="submit" id="btnGuardarTasas" class="btn primary"><i id="btnGuardarIcon" class="fa-solid fa-cloud-arrow-up"></i><span id="btnGuardarTexto">Guardar y publicar</span></button>
+          <button type="button" id="btnCargarActuales" class="btn secondary"><i class="fa-solid fa-rotate-left"></i> Cargar actuales</button>
+        </div>
+        <p class="help">Las tasas no marcadas permanecen intactas. Los cambios se publican en Firebase y la aplicación los recibe mediante su escucha en tiempo real. Si el proceso automático de Binance vuelve a escribir una tasa, prevalecerá el último valor que escriba Firebase.</p>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div class="section-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+        <div><h2>Historial reciente</h2><p>Últimos valores registrados en Firebase.</p></div>
+      </div>
+      <div class="history-wrap">
+        <table><thead><tr><th>Fecha</th><th>Moneda</th><th>Tasa</th></tr></thead><tbody id="historyRows"><tr><td colspan="3" class="muted">Cargando historial…</td></tr></tbody></table>
+      </div>
+    </section>
+    <footer class="footer">Yimmi Kambio Admin · Panel independiente · Sin inicio de sesión temporal</footer>
+  </div>
+  <div id="adminToast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js";
+    import { getDatabase, ref, onValue, update } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-database.js";
+
+    const firebaseConfig = {
+            apiKey: "AIzaSyBgCfc-u07l4NhgBaQbhqK7hB1aL3aSrLo",
+            authDomain: "yimmi-kambio-v2.firebaseapp.com",
+            databaseURL: "https://yimmi-kambio-v2-default-rtdb.firebaseio.com",
+            projectId: "yimmi-kambio-v2",
+            storageBucket: "yimmi-kambio-v2.firebasestorage.app",
+            messagingSenderId: "386152088368",
+            appId: "1:386152088368:web:d304a246e3233c6115bef5",
+            measurementId: "G-NELTYTR97J"
+        };
+
+    const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const $ = (id) => document.getElementById(id);
+    const rates = {
+      tasaBcv: {input:'inputTasaBcv', check:'updateTasaBcv', live:'liveTasaBcv', history:'usd', label:'Dólar BCV'},
+      tasaEuroBcv: {input:'inputTasaEur', check:'updateTasaEur', live:'liveTasaEur', history:'eur', label:'Euro BCV'},
+      tasaUsdt: {input:'inputTasaUsdt', check:'updateTasaUsdt', live:'liveTasaUsdt', history:'usdt', label:'USDT Binance'},
+      usdtCompra: {input:'inputUsdtCompra', check:'updateUsdtCompra', label:'USDT compra'},
+      usdtVenta: {input:'inputUsdtVenta', check:'updateUsdtVenta', label:'USDT venta'}
+    };
+    let liveConfig = {};
+    let liveHistory = {};
+    let toastTimer = null;
+
+    function toast(message, type='ok') {
+      const el=$('adminToast'); el.textContent=message; el.className='toast show '+(type==='ok'?'ok':'bad');
+      clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.className='toast',3600);
+    }
+    function formatRate(value) {
+      const n=Number(value);
+      if (!Number.isFinite(n) || n<=0) return '—';
+      return n.toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:4});
+    }
+    function parseRate(raw) {
+      if (raw===undefined || raw===null) return NaN;
+      let s=String(raw).trim().replace(/\s+/g,'').replace(/[^0-9.,-]/g,'');
+      if (!s) return NaN;
+      const comma=s.lastIndexOf(','), dot=s.lastIndexOf('.');
+      if (comma>-1 && dot>-1) {
+        if (comma>dot) s=s.replace(/\./g,'').replace(',','.');
+        else s=s.replace(/,/g,'');
+      } else if (comma>-1) {
+        s=s.replace(',','.');
+      } else if (dot>-1) {
+        const parts=s.split('.');
+        if (parts.length>2) { const dec=parts.pop(); s=parts.join('')+'.'+dec; }
+      }
+      const n=Number(s);
+      return Number.isFinite(n)?n:NaN;
+    }
+    function todayCaracas() {
+      return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Caracas',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+    }
+    function setConnection(state, message='') {
+      const badge=$('dbStatusBadge');
+      badge.className='status '+(state==='live'?'live':state==='error'?'error':'');
+      $('statusText').textContent=state==='live'?'LIVE':state==='error'?'ERROR':'SYNC';
+      if (message) $('adminLastSync').textContent=message;
+    }
+    function fillInputIfSafe(input, value) {
+      const el=$(input);
+      if (!el) return;
+      if (document.activeElement===el || el.dataset.dirty==='1') return;
+      el.value=value===undefined || value===null ? '' : String(value);
+    }
+    function renderConfig() {
+      $('liveTasaBcv').textContent=formatRate(liveConfig.tasaBcv);
+      $('liveTasaEur').textContent=formatRate(liveConfig.tasaEuroBcv);
+      $('liveTasaUsdt').textContent=formatRate(liveConfig.tasaUsdt);
+      const buy=Number(liveConfig.usdtCompra), sell=Number(liveConfig.usdtVenta);
+      $('p2pDetalleTexto').textContent=[
+        Number.isFinite(buy)&&buy>0?'Compra '+formatRate(buy):'',
+        Number.isFinite(sell)&&sell>0?'Venta '+formatRate(sell):''
+      ].filter(Boolean).join(' · ') || 'Sin datos P2P aún';
+      $('liveFechaVigente').textContent=liveConfig.fechaValorVigente || 'No especificada';
+      $('liveUpdated').textContent=liveConfig.actualizadoManualEn || liveConfig.actualizadoEn || 'Sin dato';
+      for (const [key,meta] of Object.entries(rates)) fillInputIfSafe(meta.input,liveConfig[key]);
+    }
+    function renderHistory() {
+      const rows=[];
+      const keys={usd:'USD BCV',eur:'EUR BCV',usdt:'USDT'};
+      for (const [currency,label] of Object.entries(keys)) {
+        const entries=liveHistory[currency]||{};
+        for (const [date,itemRaw] of Object.entries(entries)) {
+          const item=itemRaw && typeof itemRaw==='object'?itemRaw:{valor:itemRaw};
+          const value=Number(item.valor ?? item.tasa ?? item.monto);
+          if (Number.isFinite(value)&&value>0) rows.push({date:String(item.fecha||item.fechaValor||date),label,value});
+        }
+      }
+      rows.sort((a,b)=>b.date.localeCompare(a.date));
+      const body=$('historyRows'); body.replaceChildren();
+      if (!rows.length) {
+        const tr=document.createElement('tr'),td=document.createElement('td');
+        td.colSpan=3;td.textContent='Todavía no hay registros de historial.';td.className='muted';tr.append(td);body.append(tr);return;
+      }
+      for (const row of rows.slice(0,12)) {
+        const tr=document.createElement('tr');
+        for (const value of [row.date,row.label,'Bs. '+formatRate(row.value)]) {
+          const td=document.createElement('td');td.textContent=value;tr.append(td);
+        }
+        body.append(tr);
+      }
+    }
+    function markCardSelection() {
+      for (const [key,meta] of Object.entries(rates)) {
+        const card=document.querySelector(`[data-rate-card="${key==='tasaBcv'?'usd':key==='tasaEuroBcv'?'eur':key==='tasaUsdt'?'usdt':key==='usdtCompra'?'buy':'sell'}"]`);
+        if (card) card.classList.toggle('selected',$(meta.check).checked);
+      }
+    }
+    for (const meta of Object.values(rates)) {
+      $(meta.input).addEventListener('input',()=>$(meta.input).dataset.dirty='1');
+      $(meta.check).addEventListener('change',markCardSelection);
+    }
+
+    $('ratesForm').addEventListener('submit',async(event)=>{
+      event.preventDefault();
+      const date=$('inputFechaHistorial').value;
+      if (!date) { toast('Selecciona una fecha válida.','bad'); return; }
+      const selected=Object.entries(rates).filter(([,meta])=>$(meta.check).checked);
+      if (!selected.length) { toast('Marca al menos una tasa que quieras actualizar.','bad'); return; }
+
+      const updates={};
+      const changed=[];
+      const historyEnabled=$('chkGuardarHistorial').checked;
+      for (const [key,meta] of selected) {
+        const value=parseRate($(meta.input).value);
+        if (!Number.isFinite(value)||value<=0) { toast('Introduce una tasa válida para '+meta.label+'.','bad'); return; }
+        const rounded=Math.round(value*10000)/10000;
+        updates['config/'+key]=rounded;
+        changed.push(meta.label);
+        if (historyEnabled && meta.history) {
+          updates[`historialTasas/${meta.history}/${date}`]={fecha:date,valor:rounded,actualizadoEn:new Date().toISOString()};
+        }
+      }
+      const now=new Date().toISOString();
+      updates['config/fechaValorVigente']=date;
+      updates['config/actualizadoManualEn']=now;
+      updates['config/origenActualizacion']='admin-manual';
+
+      if (!window.confirm(`Publicar ${changed.join(', ')} para ${date}? Las tasas no seleccionadas conservarán su valor.`)) return;
+
+      const button=$('btnGuardarTasas');
+      button.disabled=true; $('btnGuardarTexto').textContent='Publicando…'; $('btnGuardarIcon').className='fa-solid fa-spinner fa-spin';
+      try {
+        await update(ref(db),updates);
+        for (const [,meta] of selected) $(meta.input).dataset.dirty='';
+        toast('Publicación enviada. Firebase actualizará los valores en vivo.');
+      } catch(error) {
+        console.error(error); setConnection('error');
+        toast('No se pudo publicar: '+(error?.message||'revisa las reglas de Firebase'),'bad');
+      } finally {
+        button.disabled=false; $('btnGuardarTexto').textContent='Guardar y publicar'; $('btnGuardarIcon').className='fa-solid fa-cloud-arrow-up';
+      }
+    });
+
+    $('btnCargarActuales').addEventListener('click',()=>{
+      for (const [key,meta] of Object.entries(rates)) {
+        $(meta.input).dataset.dirty='';
+        $(meta.input).value=liveConfig[key]??'';
+        $(meta.check).checked=false;
+      }
+      markCardSelection();
+      $('inputFechaHistorial').value=liveConfig.fechaValorVigente||todayCaracas();
+      toast('Valores actuales recargados desde Firebase.');
+    });
+
+    $('themeBtn').addEventListener('click',()=>{
+      document.body.classList.toggle('light');
+      const light=document.body.classList.contains('light');
+      localStorage.setItem('yimmi_kambio_admin_theme',light?'light':'dark');
+      $('themeIcon').className=light?'fa-solid fa-moon':'fa-solid fa-sun';
+    });
+    const savedTheme=localStorage.getItem('yimmi_kambio_admin_theme');
+    if (savedTheme==='light') {document.body.classList.add('light');$('themeIcon').className='fa-solid fa-moon';}
+
+    onValue(ref(db,'config'),snap=>{
+      liveConfig=snap.exists()?(snap.val()||{}):{};
+      renderConfig();
+      setConnection('live','Sincronizado '+new Date().toLocaleTimeString('es-VE',{hour:'2-digit',minute:'2-digit'}));
+    },error=>{
+      console.error(error);setConnection('error','Error de conexión');
+      toast('No se pudo leer config: '+(error?.message||'revisa Firebase'),'bad');
+    });
+
+    onValue(ref(db,'historialTasas'),snap=>{
+      liveHistory=snap.exists()?(snap.val()||{}):{};
+      renderHistory();
+    },error=>console.error('Historial Firebase:',error));
+
+    $('inputFechaHistorial').value=todayCaracas();
+    markCardSelection();
+  </script>
+</body>
+</html>
