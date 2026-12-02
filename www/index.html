@@ -329,7 +329,7 @@
         if(future) updates[`tasasProgramadas/${date}/${key}`]={valor:rounded,historial:historyEnabled,programadoEn:new Date().toISOString()};
         else if(!past) updates['config/'+key]=rounded;
         changed.push(meta.label);
-        if (!future && historyEnabled && meta.history) {
+        if (historyEnabled && meta.history) {
           updates[`historialTasas/${meta.history}/${date}`]={fecha:date,valor:rounded,actualizadoEn:new Date().toISOString()};
         }
       }
@@ -350,7 +350,7 @@
         if(todayCaracas()!==today) throw new Error("Cambió el día. Confirma nuevamente.");
         await update(ref(db),updates);
         for (const [,meta] of selected) {$(meta.input).dataset.dirty='';$(meta.check).checked=false;$(meta.input).value=liveConfig[Object.keys(rates).find(k=>rates[k]===meta)]??'';} markCardSelection();
-        toast(future?'Tasas programadas; requieren función activa.':past?'Historial corregido.':'Tasas vigentes publicadas.');
+        toast(future?'Tasas programadas. Historial actualizado si está marcado; activación requiere función activa.':past?'Historial corregido.':'Tasas vigentes publicadas.');
       } catch(error) {
         console.error(error); setConnection('error');
         toast('No se pudo publicar: '+(error?.message||'revisa las reglas de Firebase'),'bad');
@@ -402,7 +402,7 @@
         const row=document.createElement('div'); row.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)';
         const label=document.createElement('span'); label.textContent=`${date} · ${meta.label}: ${formatRate(item.valor)} Bs.`;
         const cancel=document.createElement('button'); cancel.type='button'; cancel.className='btn secondary'; cancel.textContent='Cancelar';
-        cancel.onclick=async()=>{if(!confirm('¿Cancelar esta tasa programada?'))return;try{await update(ref(db),{[`tasasProgramadas/${date}/${key}`]:null});toast('Programación cancelada.');}catch(e){toast(e.message,'bad');}};
+        cancel.onclick=async()=>{if(!confirm('¿Cancelar esta tasa programada?'))return;try{const changes={[`tasasProgramadas/${date}/${key}`]:null}; if(date>todayCaracas() && item.historial && meta.history) changes[`historialTasas/${meta.history}/${date}`]=null; await update(ref(db),changes);toast('Programación cancelada.');}catch(e){toast(e.message,'bad');}};
         row.append(label,cancel);panel.append(row);
       }
     },()=>{$('pendingRates').textContent='No se pueden leer las tasas programadas. Revisa permisos.';});
