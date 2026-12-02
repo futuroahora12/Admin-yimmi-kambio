@@ -85,6 +85,10 @@
     .footer{text-align:center;color:var(--muted);font-size:9px;margin-top:16px}
     @media(max-width:520px){.wrap{width:min(100% - 18px,760px);padding-top:11px}.card{padding:14px;border-radius:19px}.topbar{padding:11px 12px}.stats{gap:7px}.stat{padding:9px}.stat .label{font-size:8px}.stat .value{font-size:clamp(13px,4vw,18px)}.form-grid{gap:8px}.rate-field{padding:10px}.rate-title{font-size:10px}.rate-input{font-size:15px}.title{font-size:20px}}
     @media(max-width:360px){.stats{grid-template-columns:1fr}.stat{display:flex;align-items:center;justify-content:space-between}.stat .value{margin:0}.form-grid{grid-template-columns:1fr}}
+  
+    [hidden]{display:none!important}.nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin-bottom:14px}.nav button{justify-content:flex-start;min-height:44px;font-size:11px}.nav button.active{background:#7c3aed;color:white}.push-field{margin:14px 0}.push-field input,.push-field textarea,.push-field select{font:inherit;font-size:13px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text)}.push-field textarea{min-height:100px;resize:vertical}.preview{padding:16px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;overflow-wrap:anywhere;white-space:pre-wrap}.preview p{font-size:13px;margin:8px 0 0}.push-result{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}.nav-toggle{margin-bottom:10px;width:100%;justify-content:space-between}
+  
+    .wrap{width:min(100% - 28px,1100px)} .topbar{padding:20px;margin-bottom:22px}.brand h1{font-size:18px}.brand p{font-size:12px}.card{padding:24px}.title{font-size:30px}.section-head h2{font-size:20px}.section-head p,.help,.sync-meta{font-size:12px}.field-label,.checkline,.rate-title{font-size:12px}.btn{font-size:13px;min-height:44px}.stat .label,.stat .foot{font-size:11px}.stat .value{font-size:25px}.nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.nav button{flex-direction:column;justify-content:center;gap:9px;min-height:76px;font-size:12px;text-align:center}.nav button i{font-size:19px}.nav button.active{background:linear-gradient(135deg,#6d28d9,#9333ea);box-shadow:0 6px 20px #7c3aed44}.nav-toggle{font-size:13px}.push-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}.push-preview{background:var(--panel2);padding:20px;border-radius:20px;border:1px solid var(--line)}.preview{background:var(--panel);margin-top:12px;box-shadow:0 8px 24px #0002}.preview-brand{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);margin-bottom:12px}.preview-brand img{width:30px;height:30px;border-radius:9px;background:white}.push-auth-box{padding:14px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;margin-bottom:20px}.push-field input,.push-field textarea,.push-field select{font-size:15px}.counter{text-align:right;font-size:11px;color:var(--muted);margin-top:5px}.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.quick button{flex:1}.footer{font-size:11px}th,td{font-size:12px}.stat{padding:16px}@media(max-width:650px){.wrap{width:calc(100% - 20px)}.card{padding:16px}.topbar{padding:13px}.brand h1{font-size:13px}.brand p{font-size:10px}.nav{grid-template-columns:repeat(3,minmax(0,1fr))}.nav button{font-size:11px;min-height:65px}.push-layout{grid-template-columns:1fr;gap:14px}.stat{padding:9px}.stat .value{font-size:clamp(14px,4vw,22px)}.stat .label{font-size:9px}.title{font-size:25px}}
   </style>
 </head>
 <body>
@@ -101,9 +105,9 @@
         <span id="dbStatusBadge" class="status"><span class="dot"></span><span id="statusText">SYNC</span></span>
         <button class="icon-btn" id="themeBtn" type="button" aria-label="Cambiar tema"><i id="themeIcon" class="fa-solid fa-sun"></i></button>
       </div>
-    </header>
+    </header><button id="menuToggle" class="btn secondary nav-toggle" aria-expanded="true" aria-controls="adminNav"><span><i class="fa-solid fa-bars"></i> Menú de administración</span><i class="fa-solid fa-chevron-down"></i></button><nav id="adminNav" class="nav" aria-label="Administración"><button type="button" class="btn secondary" data-page="inicio"><i class="fa-solid fa-house"></i>Inicio</button><button type="button" class="btn secondary" data-page="tasas"><i class="fa-solid fa-sliders"></i>Actualizar tasas</button><button type="button" class="btn secondary" data-page="programadas"><i class="fa-solid fa-calendar"></i>Programadas</button><button type="button" class="btn secondary" data-page="notificaciones"><i class="fa-solid fa-bell"></i>Notificaciones personalizadas</button><button type="button" class="btn secondary" data-page="historial"><i class="fa-solid fa-clock-rotate-left"></i>Historial</button></nav>
 
-    <section class="card" style="margin-bottom:13px">
+    <section data-panel="inicio" class="card" style="margin-bottom:13px">
       <div class="flex-head" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px">
         <div><div class="eyebrow">Estado en vivo</div><h2 class="title">Tasas vigentes</h2></div>
         <div id="adminLastSync" class="muted" style="font-size:9px;font-family:ui-monospace,monospace">Esperando Firebase</div>
@@ -115,9 +119,9 @@
       </div>
       <div class="p2p-line"><span class="muted">Binance P2P · Compra / venta</span><strong id="p2pDetalleTexto">Esperando datos…</strong></div>
       <div class="sync-meta"><span>Fecha vigente: </span><strong id="liveFechaVigente">—</strong><br><span>Última actualización: </span><strong id="liveUpdated">—</strong></div>
-    </section>
+    <div class="quick"><button class="btn primary" type="button" data-jump="tasas"><i class="fa-solid fa-sliders"></i> Actualizar tasas</button><button class="btn secondary" type="button" data-jump="notificaciones"><i class="fa-solid fa-bell"></i> Enviar aviso</button></div></section>
 
-    <section class="card" style="margin-bottom:13px">
+    <section data-panel="tasas" class="card" style="margin-bottom:13px">
       <div class="section-head">
         <div class="section-icon"><i class="fa-solid fa-sliders"></i></div>
         <div><h2>Control manual de tasas</h2><p>Marca únicamente las tasas que deseas cambiar.</p></div>
@@ -160,11 +164,12 @@
           <button type="submit" id="btnGuardarTasas" class="btn primary"><i id="btnGuardarIcon" class="fa-solid fa-cloud-arrow-up"></i><span id="btnGuardarTexto">Guardar y publicar</span></button>
           <button type="button" id="btnCargarActuales" class="btn secondary"><i class="fa-solid fa-rotate-left"></i> Cargar actuales</button>
         </div>
-        <p class="help">Las tasas no marcadas permanecen intactas. Los cambios se publican en Firebase y la aplicación los recibe mediante su escucha en tiempo real. Si el proceso automático de Binance vuelve a escribir una tasa, prevalecerá el último valor que escriba Firebase.</p>
+        <p class="help">Hoy: publicación inmediata. Fechas anteriores: solo historial. Fechas futuras: programación en hora de Venezuela (requiere función automática desplegada). Binance puede sobrescribir USDT posteriormente.</p>
       </form>
     </section>
 
-    <section class="card">
+    <section data-panel="programadas" class="card" style="margin-bottom:13px"><div class="section-head"><div class="section-icon"><i class="fa-solid fa-calendar"></i></div><div><h2>Tasas programadas</h2><p>Pendientes de activación · Hora de Venezuela</p></div></div><div id="pendingRates" class="help">Cargando…</div></section>
+    <section data-panel="historial" class="card">
       <div class="section-head">
         <div class="section-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
         <div><h2>Historial reciente</h2><p>Últimos valores registrados en Firebase.</p></div>
@@ -173,14 +178,22 @@
         <table><thead><tr><th>Fecha</th><th>Moneda</th><th>Tasa</th></tr></thead><tbody id="historyRows"><tr><td colspan="3" class="muted">Cargando historial…</td></tr></tbody></table>
       </div>
     </section>
-    <footer class="footer">Yimmi Kambio Admin · Panel independiente · Sin inicio de sesión temporal</footer>
+    <section data-panel="notificaciones" class="card" hidden><div class="section-head"><div class="section-icon"><i class="fa-solid fa-bell"></i></div><div><h2>Notificaciones personalizadas</h2><p>Mensajes push de Android · Envío seguro</p></div></div><div class="push-auth-box"><div id="pushAuth" class="help" role="status">Comprobando autorización de Firebase… Si este mensaje no cambia, revisa la conexión o prueba el APK.</div><div id="deviceUid" class="help" style="overflow-wrap:anywhere"></div><button id="pushRefresh" class="btn secondary" type="button" style="margin-top:8px">Verificar autorización</button> <button id="pushDemo" class="btn secondary" type="button" style="margin-top:8px">Simular notificación (sin enviar)</button></div><form id="pushForm"><div class="push-layout"><div><div class="push-field"><label class="field-label" for="pushTitle">TÍTULO</label><input id="pushTitle" maxlength="80" required placeholder="Yimmi Kambio · Aviso"></div><div class="push-field"><label class="field-label" for="pushBody">MENSAJE</label><textarea id="pushBody" maxlength="300" required placeholder="Escribe tu mensaje"></textarea><div id="bodyCount" class="counter">0 / 300</div></div><div class="push-field"><label class="field-label" for="pushAudience">DESTINATARIOS</label><select id="pushAudience"><option value="test">Prueba · un dispositivo</option><option value="all">Todos los suscriptores Android</option></select></div><div class="push-field" id="tokenField"><label class="field-label" for="pushToken">TOKEN FCM DEL DISPOSITIVO DE PRUEBA</label><input id="pushToken" autocomplete="off" placeholder="Pega tu token FCM"></div></div><aside class="push-preview"><div class="eyebrow">Vista previa · Android</div><div class="preview"><div class="preview-brand"><img src="https://i.postimg.cc/t4fJptrQ/BCV-20261120-041842-0000.png" alt=""> Yimmi Kambio · Ahora</div><strong id="previewTitle">Yimmi Kambio</strong><p id="previewBody">Tu mensaje aparecerá aquí.</p></div><p class="help">Así podría verse el aviso en el teléfono.</p></aside></div><div class="actions"><button id="pushSend" class="btn primary" disabled><i class="fa-solid fa-paper-plane"></i> Enviar notificación</button><button type="reset" class="btn secondary">Limpiar</button></div><p id="pushResult" class="push-result" role="status"></p><p class="help">El acceso es directo. Para enviar avisos reales, habilita Authentication anónima y autoriza una sola vez el UID de esta instalación en Firebase. Usa primero un dispositivo de prueba. No borres los datos de la aplicación después de autorizarla. Si la sesión es temporal, el UID puede cambiar al cerrar.</p></form></section><footer class="footer">Yimmi Kambio Admin · Panel independiente · Acceso directo · Envío real sujeto a autorización</footer>
   </div>
   <div id="adminToast" class="toast" role="status" aria-live="polite"></div>
 
+  <script>
+    const navButtons=[...document.querySelectorAll('[data-page]')];
+    function showPage(page){document.querySelectorAll('[data-panel]').forEach(el=>el.hidden=el.dataset.panel!==page);navButtons.forEach(b=>{b.classList.toggle('active',b.dataset.page===page);b.setAttribute('aria-current',b.dataset.page===page?'page':'false');});}
+    navButtons.forEach(b=>b.onclick=()=>showPage(b.dataset.page));document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>showPage(b.dataset.jump));showPage('inicio');
+    document.getElementById('menuToggle').onclick=()=>{const nav=document.getElementById('adminNav');nav.hidden=!nav.hidden;document.getElementById('menuToggle').setAttribute('aria-expanded',String(!nav.hidden));};
+  </script>
   <script type="module">
     import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js";
     import { getDatabase, ref, onValue, update } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-database.js";
 
+    import { getAuth, onAuthStateChanged, signInAnonymously, setPersistence, browserLocalPersistence, indexedDBLocalPersistence, inMemoryPersistence } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js";
+    import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-functions.js";
     const firebaseConfig = {
             apiKey: "AIzaSyBgCfc-u07l4NhgBaQbhqK7hB1aL3aSrLo",
             authDomain: "yimmi-kambio-v2.firebaseapp.com",
@@ -199,8 +212,8 @@
       tasaBcv: {input:'inputTasaBcv', check:'updateTasaBcv', live:'liveTasaBcv', history:'usd', label:'Dólar BCV'},
       tasaEuroBcv: {input:'inputTasaEur', check:'updateTasaEur', live:'liveTasaEur', history:'eur', label:'Euro BCV'},
       tasaUsdt: {input:'inputTasaUsdt', check:'updateTasaUsdt', live:'liveTasaUsdt', history:'usdt', label:'USDT Binance'},
-      usdtCompra: {input:'inputUsdtCompra', check:'updateUsdtCompra', label:'USDT compra'},
-      usdtVenta: {input:'inputUsdtVenta', check:'updateUsdtVenta', label:'USDT venta'}
+      tasaUsdtCompraP2P: {input:'inputUsdtCompra', check:'updateUsdtCompra', label:'USDT compra'},
+      tasaUsdtVentaP2P: {input:'inputUsdtVenta', check:'updateUsdtVenta', label:'USDT venta'}
     };
     let liveConfig = {};
     let liveHistory = {};
@@ -217,8 +230,8 @@
     }
     function parseRate(raw) {
       if (raw===undefined || raw===null) return NaN;
-      let s=String(raw).trim().replace(/\s+/g,'').replace(/[^0-9.,-]/g,'');
-      if (!s) return NaN;
+      let s=String(raw).trim().replace(/\s+/g,'');
+      if (!/^\d+(?:[.,]\d+)*$/.test(s)) return NaN;
       const comma=s.lastIndexOf(','), dot=s.lastIndexOf('.');
       if (comma>-1 && dot>-1) {
         if (comma>dot) s=s.replace(/\./g,'').replace(',','.');
@@ -233,7 +246,7 @@
       return Number.isFinite(n)?n:NaN;
     }
     function todayCaracas() {
-      return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Caracas',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+      const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Caracas',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,p.value])); return `${parts.year}-${parts.month}-${parts.day}`;
     }
     function setConnection(state, message='') {
       const badge=$('dbStatusBadge');
@@ -251,7 +264,7 @@
       $('liveTasaBcv').textContent=formatRate(liveConfig.tasaBcv);
       $('liveTasaEur').textContent=formatRate(liveConfig.tasaEuroBcv);
       $('liveTasaUsdt').textContent=formatRate(liveConfig.tasaUsdt);
-      const buy=Number(liveConfig.usdtCompra), sell=Number(liveConfig.usdtVenta);
+      const buy=Number(liveConfig.tasaUsdtCompraP2P), sell=Number(liveConfig.tasaUsdtVentaP2P);
       $('p2pDetalleTexto').textContent=[
         Number.isFinite(buy)&&buy>0?'Compra '+formatRate(buy):'',
         Number.isFinite(sell)&&sell>0?'Venta '+formatRate(sell):''
@@ -287,7 +300,7 @@
     }
     function markCardSelection() {
       for (const [key,meta] of Object.entries(rates)) {
-        const card=document.querySelector(`[data-rate-card="${key==='tasaBcv'?'usd':key==='tasaEuroBcv'?'eur':key==='tasaUsdt'?'usdt':key==='usdtCompra'?'buy':'sell'}"]`);
+        const card=document.querySelector(`[data-rate-card="${key==='tasaBcv'?'usd':key==='tasaEuroBcv'?'eur':key==='tasaUsdt'?'usdt':key==='tasaUsdtCompraP2P'?'buy':'sell'}"]`);
         if (card) card.classList.toggle('selected',$(meta.check).checked);
       }
     }
@@ -303,32 +316,41 @@
       const selected=Object.entries(rates).filter(([,meta])=>$(meta.check).checked);
       if (!selected.length) { toast('Marca al menos una tasa que quieras actualizar.','bad'); return; }
 
+      const today=todayCaracas();
+      const future=date>today, past=date<today;
       const updates={};
       const changed=[];
+      if(past && (!$('chkGuardarHistorial').checked || selected.some(([,m])=>!m.history))) { toast('Para fechas anteriores selecciona solo USD, EUR o USDT y activa historial.','bad'); return; }
       const historyEnabled=$('chkGuardarHistorial').checked;
       for (const [key,meta] of selected) {
         const value=parseRate($(meta.input).value);
-        if (!Number.isFinite(value)||value<=0) { toast('Introduce una tasa válida para '+meta.label+'.','bad'); return; }
+        if (!Number.isFinite(value)||value<0.0001||!Number.isFinite(value*10000)) { toast('Introduce una tasa válida para '+meta.label+'.','bad'); return; }
         const rounded=Math.round(value*10000)/10000;
-        updates['config/'+key]=rounded;
+        if(future) updates[`tasasProgramadas/${date}/${key}`]={valor:rounded,historial:historyEnabled,programadoEn:new Date().toISOString()};
+        else if(!past) updates['config/'+key]=rounded;
         changed.push(meta.label);
-        if (historyEnabled && meta.history) {
+        if (!future && historyEnabled && meta.history) {
           updates[`historialTasas/${meta.history}/${date}`]={fecha:date,valor:rounded,actualizadoEn:new Date().toISOString()};
         }
       }
       const now=new Date().toISOString();
+      if(!future && !past) {
       updates['config/fechaValorVigente']=date;
       updates['config/actualizadoManualEn']=now;
       updates['config/origenActualizacion']='admin-manual';
+      for(const [key] of selected) updates[`tasasProgramadas/${date}/${key}`]=null;
+      }
 
-      if (!window.confirm(`Publicar ${changed.join(', ')} para ${date}? Las tasas no seleccionadas conservarán su valor.`)) return;
+      if ($('btnGuardarTasas').disabled) return;
+       if (!window.confirm(` ${future?"Programar":past?"Corregir historial de":"Publicar"} ${changed.join(', ')} para ${date}? ${future||past?"No cambiará la tasa vigente.":"Actualización inmediata."}`)) return;
 
       const button=$('btnGuardarTasas');
       button.disabled=true; $('btnGuardarTexto').textContent='Publicando…'; $('btnGuardarIcon').className='fa-solid fa-spinner fa-spin';
       try {
+        if(todayCaracas()!==today) throw new Error("Cambió el día. Confirma nuevamente.");
         await update(ref(db),updates);
-        for (const [,meta] of selected) $(meta.input).dataset.dirty='';
-        toast('Publicación enviada. Firebase actualizará los valores en vivo.');
+        for (const [,meta] of selected) {$(meta.input).dataset.dirty='';$(meta.check).checked=false;$(meta.input).value=liveConfig[Object.keys(rates).find(k=>rates[k]===meta)]??'';} markCardSelection();
+        toast(future?'Tasas programadas; requieren función activa.':past?'Historial corregido.':'Tasas vigentes publicadas.');
       } catch(error) {
         console.error(error); setConnection('error');
         toast('No se pudo publicar: '+(error?.message||'revisa las reglas de Firebase'),'bad');
@@ -344,17 +366,17 @@
         $(meta.check).checked=false;
       }
       markCardSelection();
-      $('inputFechaHistorial').value=liveConfig.fechaValorVigente||todayCaracas();
+      $('inputFechaHistorial').value=todayCaracas();
       toast('Valores actuales recargados desde Firebase.');
     });
 
     $('themeBtn').addEventListener('click',()=>{
       document.body.classList.toggle('light');
       const light=document.body.classList.contains('light');
-      localStorage.setItem('yimmi_kambio_admin_theme',light?'light':'dark');
+      try{localStorage.setItem('yimmi_kambio_admin_theme',light?'light':'dark');}catch(e){}
       $('themeIcon').className=light?'fa-solid fa-moon':'fa-solid fa-sun';
     });
-    const savedTheme=localStorage.getItem('yimmi_kambio_admin_theme');
+    let savedTheme;try{savedTheme=localStorage.getItem('yimmi_kambio_admin_theme');}catch(e){}
     if (savedTheme==='light') {document.body.classList.add('light');$('themeIcon').className='fa-solid fa-moon';}
 
     onValue(ref(db,'config'),snap=>{
@@ -369,10 +391,66 @@
     onValue(ref(db,'historialTasas'),snap=>{
       liveHistory=snap.exists()?(snap.val()||{}):{};
       renderHistory();
-    },error=>console.error('Historial Firebase:',error));
+    },error=>{console.error('Historial Firebase:',error);$('historyRows').textContent='No se pudo leer el historial. Revisa permisos.';});
 
+    onValue(ref(db,'tasasProgramadas'),snap=>{
+      const panel=$('pendingRates'); panel.replaceChildren();
+      const entries=Object.entries(snap.val()||{}).sort(([a],[b])=>a.localeCompare(b));
+      if(!entries.length) panel.textContent='No hay tasas pendientes.';
+      for(const [date,values] of entries) for(const [key,item] of Object.entries(values||{})) {
+        const meta=rates[key]||rates[({usdtCompra:'tasaUsdtCompraP2P',usdtVenta:'tasaUsdtVentaP2P'})[key]]; if(!meta) continue;
+        const row=document.createElement('div'); row.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)';
+        const label=document.createElement('span'); label.textContent=`${date} · ${meta.label}: ${formatRate(item.valor)} Bs.`;
+        const cancel=document.createElement('button'); cancel.type='button'; cancel.className='btn secondary'; cancel.textContent='Cancelar';
+        cancel.onclick=async()=>{if(!confirm('¿Cancelar esta tasa programada?'))return;try{await update(ref(db),{[`tasasProgramadas/${date}/${key}`]:null});toast('Programación cancelada.');}catch(e){toast(e.message,'bad');}};
+        row.append(label,cancel);panel.append(row);
+      }
+    },()=>{$('pendingRates').textContent='No se pueden leer las tasas programadas. Revisa permisos.';});
     $('inputFechaHistorial').value=todayCaracas();
     markCardSelection();
+
+    const auth=getAuth(app);
+    const sendPush=httpsCallable(getFunctions(app,'us-central1'),'enviarNotificacionPersonalizada');
+    let authorized=false, sending=false, authVersion=0;
+    function syncPush(){ $('pushSend').disabled=!authorized||sending; }
+    let enrolling=false, persistenceMode='';
+    async function verifyDevice(user){
+      const version=++authVersion; authorized=false; syncPush();
+      $('deviceUid').textContent=user?'UID del dispositivo: '+user.uid:'';
+      if(!user)return;
+      $('pushAuth').textContent='Verificando autorización…';
+      try{
+        const result=await user.getIdTokenResult(true);
+        if(version!==authVersion)return;
+        authorized=result.claims.admin===true;
+        $('pushAuth').textContent=(authorized?'Envío real autorizado.':'Dispositivo registrado. Falta asignar el permiso admin a este UID en Firebase.')+(persistenceMode==='memory'?' Sesión temporal: no cierres esta página; instala el APK para conservar la identidad.':'');
+      }catch(e){if(version===authVersion)$('pushAuth').textContent='Error de autorización: '+(e.code||'')+' '+e.message;}
+      finally{syncPush();}
+    }
+    async function enrollDevice(){
+      if(enrolling)return;enrolling=true;authorized=false;syncPush();
+      $('pushAuth').textContent='Conectando con Firebase Authentication…';
+      try{
+        await auth.authStateReady();
+        if(!persistenceMode){
+          for(const [mode,storage] of [['indexedDB',indexedDBLocalPersistence],['local',browserLocalPersistence],['memory',inMemoryPersistence]]){
+            try{await setPersistence(auth,storage);persistenceMode=mode;break;}catch(e){console.warn('Persistencia '+mode,e.code);}
+          }
+          if(!persistenceMode)throw new Error('No hay almacenamiento de sesión disponible.');
+        }
+        if(!auth.currentUser)await signInAnonymously(auth);
+        await verifyDevice(auth.currentUser);
+      }catch(e){authorized=false;syncPush();$('pushAuth').textContent='Error de registro: '+(e.code||'')+' '+e.message+' · Origen: '+location.protocol;}
+      finally{enrolling=false;}
+    }
+    onAuthStateChanged(auth,user=>{if(!enrolling){if(user)verifyDevice(user);else{authorized=false;syncPush();}}});
+    $('pushRefresh').onclick=enrollDevice;
+    enrollDevice();
+    $('pushDemo').onclick=()=>{const title=$('pushTitle').value.trim(),body=$('pushBody').value.trim();if(!title||!body){$('pushResult').textContent='Escribe un título y mensaje para simular.';return;}$('pushResult').textContent='Simulación local: '+title+' — '+body+' (no se envió a ningún dispositivo).';};
+    function previewPush(){$('bodyCount').textContent=$('pushBody').value.length+' / 300';$('previewTitle').textContent=$('pushTitle').value||'Yimmi Kambio';$('previewBody').textContent=$('pushBody').value||'Tu mensaje aparecerá aquí.';$('tokenField').hidden=$('pushAudience').value!=='test';$('pushToken').required=!$('tokenField').hidden;}
+    $('pushForm').addEventListener('input',previewPush);$('pushForm').addEventListener('reset',()=>setTimeout(previewPush,0));previewPush();syncPush();
+    $('pushForm').onsubmit=async e=>{e.preventDefault();if(!authorized||sending)return;const audience=$('pushAudience').value,title=$('pushTitle').value.trim(),body=$('pushBody').value.trim(),token=audience==='test'?$('pushToken').value.trim():'';if(!title||!body||(audience==='test'&&!token)){$('pushResult').textContent='Completa los campos requeridos.';return;}if(!confirm(audience==='all'?'¿Enviar este mensaje a TODOS los suscriptores Android?':'¿Enviar prueba al dispositivo indicado?'))return;sending=true;syncPush();$('pushResult').textContent='Enviando…';try{const r=await sendPush({audience,title,body,token});const data=r.data;if(!Number.isInteger(data?.enviados)||!Number.isInteger(data?.fallidos))throw new Error('Respuesta inesperada del servidor');$('pushResult').textContent=`Aceptados por FCM: ${data.enviados} · Fallidos: ${data.fallidos}`;}catch(e){$('pushResult').textContent='No se pudo confirmar el envío: '+e.message+' No reintentes sin comprobar.';}finally{sending=false;syncPush();}};
+
   </script>
 </body>
 </html>
